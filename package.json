@@ -1,0 +1,69 @@
+ {
+  "name": "fuel-finder-bd",
+  "version": "1.0.0",
+  "description": "Real-time fuel availability tracking app for Bangladesh",
+  "android": {
+    "compileSdk": 34,
+    "minSdk": 24,
+    "targetSdk": 34,
+    "applicationId": "com.fuelfinderbd"
+  },
+  "dependencies": {
+    "androidx": {
+      "appcompat": "1.6.1",
+      "constraintlayout": "2.1.4",
+      "swiperefreshlayout": "1.1.0",
+      "cardview": "1.0.0"
+    },
+    "google": {
+      "material": "1.11.0",
+      "maps": "18.2.0",
+      "location": "21.0.1",
+      "auth": "20.7.0",
+      "authApiPhone": "18.0.1"
+    },
+    "firebase": {
+      "bom": "32.7.0",
+      "auth": "latest",
+      "database": "latest",
+      "storage": "latest",
+      "crashlytics": "latest",
+      "analytics": "latest"
+    },
+    "thirdParty": {
+      "glide": "4.16.0",
+      "lottie": "6.1.0",
+      "gson": "2.10.1"
+    }
+  },
+  "features": [
+    "Real-time fuel station tracking",
+    "Google Maps integration",
+    "Crowdsourced fuel availability",
+    "User verification system",
+    "Dark/Light theme support",
+    "Location-based filtering"
+  ],
+  "permissions": [
+    "INTERNET",
+    "ACCESS_FINE_LOCATION",
+    "ACCESS_COARSE_LOCATION",
+    "ACCESS_NETWORK_STATE",
+    "CAMERA",
+    "READ_EXTERNAL_STORAGE"
+  ],
+  "firebaseConfig": {
+    "realtimeDatabase": {
+      "rules": {
+        "stations": {
+          ".read": true,
+          ".write": "auth != null"
+        },
+        "users": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        }
+      }
+    }
+  }
+}
